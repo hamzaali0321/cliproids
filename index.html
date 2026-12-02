@@ -134,6 +134,9 @@ nav.main a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;m
 .cn small{color:var(--fg);font-size:.82rem;font-weight:500;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
 .cn small span{color:var(--muted);font-weight:400}
 .safe{margin-top:20px;color:var(--muted);font-size:.9rem}
+a.lk{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.step h3 a{color:inherit;text-decoration:none}
+.step h3 a:hover{color:var(--accent)}
 
 /* faq */
 .faq{display:grid;max-width:760px;border-top:1px solid var(--line)}
@@ -269,6 +272,7 @@ body.locked nav.main,body.locked .burger{display:none}
       <a href="#how">How it works</a>
       <a href="#connect">Setup</a>
       <a href="#faq">FAQ</a>
+      <a href="#guides">Guides</a>
       <a class="cta" href="#automation">Automation</a>
     </nav>
   </div>
@@ -305,11 +309,11 @@ body.locked nav.main,body.locked .burger{display:none}
   <section style="padding-top:0">
     <div class="wrap">
       <div class="head"><div class="kicker">About</div><h2>What is Cliproids?</h2>
-        <p class="lead">Cliproids is an AI YouTube Shorts automation tool. Give it a topic and it writes the script with Gemini, makes the video with JSON2Video, saves a copy to your Google Drive and uploads it to your YouTube channel. You choose when each video goes live: right now, at a set time, or every day.</p>
+        <p class="lead">Cliproids is an <a class="lk" href="/automate-youtube-shorts/">AI YouTube Shorts automation tool</a>. Give it a topic and it writes the script with Gemini, makes the video with JSON2Video, saves a copy to your Google Drive and uploads it to your YouTube channel. You choose when each video goes live: right now, at a set time, or every day.</p>
       </div>
       <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))" aria-label="What you can do with Cliproids">
-        <div class="card step"><h3>Make a Short from a topic</h3><p>Type a topic and click. About 8 minutes later you have a finished vertical video, with the script, voice and subtitles done for you.</p></div>
-        <div class="card step"><h3>Post every day on autopilot</h3><p>Schedule daily, weekday or weekly uploads. Use your own list of topics or let AI pick topics for your niche.</p></div>
+        <div class="card step"><h3>Make a Short from a topic</h3><p>Type a topic and click. About 8 minutes later you have a <a class="lk" href="/automatic-youtube-shorts-maker/">finished vertical video</a>, with the script, voice and subtitles done for you.</p></div>
+        <div class="card step"><h3>Post every day on autopilot</h3><p><a class="lk" href="/schedule-youtube-shorts-automatically/">Schedule daily, weekday or weekly uploads</a>. Use your own list of topics or let AI pick topics for your niche.</p></div>
         <div class="card step"><h3>Upload videos you already have</h3><p>Choose one or many video files, let AI write the titles and descriptions or write your own, then upload now or schedule them with a gap between each.</p></div>
         <div class="card step"><h3>Run more than one channel</h3><p>Connect several YouTube accounts and pick which channel each video goes to.</p></div>
       </div>
@@ -324,7 +328,7 @@ body.locked nav.main,body.locked .burger{display:none}
         <div class="card step"><div class="n">2</div><h3>Give a topic</h3><p>Gemini writes a six-scene script and JSON2Video turns it into a video with images, voice-over and subtitles.</p></div>
         <div class="card step"><div class="n">3</div><h3>It goes live</h3><p>A copy is saved to Google Drive, then the video is uploaded to YouTube, and you stay in control of when it is published.</p></div>
       </div>
-      <p class="safe">Built on Make, Gemini, JSON2Video, Google Drive and YouTube. Your keys stay in your own browser and are sent only with your own requests.</p>
+      <p class="safe">Built on <a class="lk" href="/make-json2video-youtube-upload/">Make, Gemini, JSON2Video</a>, Google Drive and YouTube. Your keys stay in your own browser and are sent only with your own requests. Wondering about cost? See <a class="lk" href="/free-ai-shorts-generator/">what is really free in an AI Shorts generator</a>.</p>
     </div>
   </section>
 
@@ -333,11 +337,24 @@ body.locked nav.main,body.locked .burger{display:none}
       <div class="head"><div class="kicker">FAQ</div><h2>Questions about Cliproids</h2></div>
       <div class="faq">
         <details open><summary>What does Cliproids do?</summary><p>Cliproids automates YouTube Shorts. It writes the script, makes the video, keeps a copy in your Google Drive and uploads it to your channel, so you only choose the topic and the time.</p></details>
-        <details><summary>How long does one video take?</summary><p>About 8 minutes from topic to saved file in the latest run. Longer videos take longer to render.</p></details>
-        <details><summary>Can it make and upload a video every day?</summary><p>Yes. Choose Every day, set a time, and either list your topics or let AI pick topics for your niche. You can also post on weekdays only or once a week, and set a stop date.</p></details>
+        <details><summary>How long does one video take?</summary><p><a class="lk" href="/automatic-youtube-shorts-maker/">About 8 minutes from topic to saved file</a> in the latest run. Longer videos take longer to render.</p></details>
+        <details><summary>Can it make and upload a video every day?</summary><p>Yes. Choose Every day, set a time, and either list your topics or let AI pick topics for your niche. You can also <a class="lk" href="/schedule-youtube-shorts-automatically/">post on weekdays only or once a week</a>, and set a stop date.</p></details>
         <details><summary>Can I connect more than one YouTube channel?</summary><p>Yes. Add another Google account and pick which channel each video goes to.</p></details>
-        <details><summary>Why are my uploads private?</summary><p>YouTube may keep uploads from unaudited API projects private. Check them in YouTube Studio, and change visibility there once your project is approved.</p></details>
+        <details><summary>Why are my uploads private?</summary><p>YouTube may keep <a class="lk" href="/schedule-youtube-shorts-automatically/">uploads from unaudited API projects private</a>. Check them in YouTube Studio, and change visibility there once your project is approved.</p></details>
         <details><summary>How do I get access?</summary><p>Cliproids is in private beta. Request access with your Gmail in the form above and you will be added, usually within a day. Then enter the same Gmail to open the full site.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:clamp(40px,6vw,72px)">
+    <div class="wrap">
+      <div class="head"><div class="kicker">Guides</div><h2>Learn how Shorts automation works</h2></div>
+      <div class="steps">
+        <div class="card step"><h3><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a></h3><p>The five steps from a topic to a live upload, explained simply.</p></div>
+        <div class="card step"><h3><a href="/make-json2video-youtube-upload/">Auto upload YouTube Shorts with Make and JSON2Video</a></h3><p>How Make, Gemini and JSON2Video fit together, and where people get stuck.</p></div>
+        <div class="card step"><h3><a href="/free-ai-shorts-generator/">Free AI Shorts generator: what is really free?</a></h3><p>Where the cost of an AI Short comes from, and how to keep it low.</p></div>
+        <div class="card step"><h3><a href="/schedule-youtube-shorts-automatically/">Schedule and auto post YouTube Shorts every day</a></h3><p>Post right now, at a set time, every day, on weekdays or weekly.</p></div>
+        <div class="card step"><h3><a href="/automatic-youtube-shorts-maker/">Automatic YouTube Shorts maker: from topic to finished video</a></h3><p>What you give it, what you get back, and what it will not do for you.</p></div>
       </div>
     </div>
   </section>
@@ -353,7 +370,7 @@ body.locked nav.main,body.locked .burger{display:none}
           <a class="btn primary" href="#automation">Start automating</a>
           <a class="btn" href="#how">How it works</a>
         </div>
-        <small>Runs on Make, Gemini, JSON2Video, Google Drive and YouTube.</small>
+        <small>Runs on <a class="lk" href="/make-json2video-youtube-upload/">Make, Gemini, JSON2Video</a>, Google Drive and YouTube.</small>
       </div>
       <div class="card run" aria-hidden="true">
         <div class="hd"><b>5 habits of productive developers</b><span class="pill">Running</span></div>
@@ -386,6 +403,7 @@ body.locked nav.main,body.locked .burger{display:none}
         <div class="fn" role="listitem"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8l6 10-4 7H6l-4-7zM8 3l6 10M16 3l-6 10"/></svg></div><b>Google Drive</b><span>Stores your copy</span></div>
         <div class="fn" role="listitem"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><b>YouTube</b><span>Publishes on schedule</span></div>
       </div>
+      <p class="safe">See how each step works in <a class="lk" href="/automate-youtube-shorts/">how to automate YouTube Shorts with AI</a>.</p>
     </div>
   </section>
 
@@ -406,14 +424,27 @@ body.locked nav.main,body.locked .burger{display:none}
     <div class="wrap">
       <div class="head"><div class="kicker">FAQ</div><h2>Common questions</h2></div>
       <div class="faq">
-        <details open><summary>How long does one video take?</summary><p>About 8 minutes from topic to saved file in the latest run. Longer videos take longer to render.</p></details>
-        <details><summary>Can it make and upload a video every day?</summary><p>Yes. On the Automation page choose Every day, set a time, and either list your topics (used in order) or let AI pick topics for your niche. You can also post on weekdays only or once a week, and set a stop date.</p></details>
-        <details><summary>Where do I put my API keys?</summary><p>On the Automation page, the first time you open it. Click Get my key, copy the key on the page that opens, then come back and allow the paste. They are saved in your browser, so you enter them only once.</p></details>
+        <details open><summary>How long does one video take?</summary><p><a class="lk" href="/automatic-youtube-shorts-maker/">About 8 minutes from topic to saved file</a> in the latest run. Longer videos take longer to render.</p></details>
+        <details><summary>Can it make and upload a video every day?</summary><p>Yes. On the Automation page choose Every day, set a time, and either list your topics (used in order) or let AI pick topics for your niche. You can also <a class="lk" href="/schedule-youtube-shorts-automatically/">post on weekdays only or once a week</a>, and set a stop date.</p></details>
+        <details><summary>Where do I put my API keys?</summary><p>On the Automation page, the first time you open it. Click Get my key, copy the key on the page that opens, then come back and allow the paste. They are saved in your browser, so you enter them only once. See <a class="lk" href="/free-ai-shorts-generator/">what is really free in an AI Shorts generator</a> if you are wondering about cost.</p></details>
         <details><summary>Can I upload and schedule videos I already have?</summary><p>Yes. On the Automation page open the Upload &amp; Schedule Videos tab, choose one or many video files, and either let AI write the titles and descriptions or write your own. Then upload now, or schedule them with a gap between each video.</p></details>
         <details><summary>Can I connect more than one YouTube channel?</summary><p>Yes. Click Add another account on the Automation page and choose a different Google account. Then pick which channel each video goes to.</p></details>
-        <details><summary>How many videos can I upload each day?</summary><p>That depends on your YouTube API quota. New Google Cloud projects usually allow only a few uploads a day, and you can request more in Google Cloud Console.</p></details>
-        <details><summary>Why are my uploads private?</summary><p>YouTube may keep uploads from unaudited API projects private. Check them in YouTube Studio, and change visibility there once your project is approved.</p></details>
-        <details><summary>What if a video fails to render?</summary><p>The run stops and logs the error. Other scheduled topics are not affected, and you can run the topic again from Make.</p></details>
+        <details><summary>How many videos can I upload each day?</summary><p>That depends on <a class="lk" href="/make-json2video-youtube-upload/">your YouTube API quota</a>. New Google Cloud projects usually allow only a few uploads a day, and you can request more in Google Cloud Console.</p></details>
+        <details><summary>Why are my uploads private?</summary><p>YouTube may keep <a class="lk" href="/schedule-youtube-shorts-automatically/">uploads from unaudited API projects private</a>. Check them in YouTube Studio, and change visibility there once your project is approved.</p></details>
+        <details><summary>What if a video fails to render?</summary><p>The run stops and logs the error. Other scheduled topics are not affected, and you can run the topic again from <a class="lk" href="/make-json2video-youtube-upload/">Make</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div class="kicker">Guides</div><h2>Learn how Shorts automation works</h2></div>
+      <div class="steps">
+        <div class="card step"><h3><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a></h3><p>The five steps from a topic to a live upload, explained simply.</p></div>
+        <div class="card step"><h3><a href="/make-json2video-youtube-upload/">Auto upload YouTube Shorts with Make and JSON2Video</a></h3><p>How Make, Gemini and JSON2Video fit together, and where people get stuck.</p></div>
+        <div class="card step"><h3><a href="/free-ai-shorts-generator/">Free AI Shorts generator: what is really free?</a></h3><p>Where the cost of an AI Short comes from, and how to keep it low.</p></div>
+        <div class="card step"><h3><a href="/schedule-youtube-shorts-automatically/">Schedule and auto post YouTube Shorts every day</a></h3><p>Post right now, at a set time, every day, on weekdays or weekly.</p></div>
+        <div class="card step"><h3><a href="/automatic-youtube-shorts-maker/">Automatic YouTube Shorts maker: from topic to finished video</a></h3><p>What you give it, what you get back, and what it will not do for you.</p></div>
       </div>
     </div>
   </section>
