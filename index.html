@@ -255,7 +255,7 @@ input[type=file]{width:100%;font:400 .95rem var(--body);color:var(--fg);padding:
 .acc{padding:clamp(24px,4vw,36px);display:grid;gap:18px;align-content:start}
 .gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.gate-grid{grid-template-columns:1fr}}
-body.locked nav.main,body.locked .burger{display:none}
+body.approved .pub{display:none}
 .acc .g2{align-items:start}
 .acc .ok{color:var(--ok);font-weight:600}
 .acc .err{margin-top:0}
@@ -278,87 +278,7 @@ body.locked nav.main,body.locked .burger{display:none}
   </div>
 </header>
 
-<main id="gate" hidden>
-  <section class="desk">
-    <div class="wrap">
-      <div class="kicker" style="margin-bottom:12px">Private beta</div>
-      <h1 style="font-size:clamp(2.1rem,4.6vw,3.2rem)">Get access to Cliproids</h1>
-      <p class="lead" style="margin-top:12px">Cliproids is invite-only for now. Request access with your Gmail. When you are approved, enter the same Gmail here and the full site opens.</p>
-      <div class="gate-grid" style="margin-top:32px">
-        <form class="card acc" id="accform" novalidate>
-          <div><h3>1. Request access</h3><p class="hint" style="margin-top:6px">Tell us who you are. We add you, usually within a day.</p></div>
-          <label class="fl" for="acc-name">Your name<input type="text" id="acc-name" maxlength="60" autocomplete="name" placeholder="Your name"></label>
-          <label class="fl" for="acc-email">Gmail address<input type="text" id="acc-email" maxlength="120" inputmode="email" autocomplete="email" placeholder="you@gmail.com"></label>
-          <div class="err" id="e-acc"></div>
-          <div class="ok" id="ok-acc" hidden>Thanks. Your request is in. When you are approved, we will email that Gmail with a link to the site. Then enter the same Gmail on the right to get in.</div>
-          <button class="btn primary" type="submit" id="acc-go">Request access</button>
-          <p class="hint" style="margin:0">Use the Gmail you will connect later. Google shows an "unverified app" notice during the beta. Click Advanced, then Continue.</p>
-        </form>
-        <form class="card acc" id="chkform" novalidate>
-          <div><h3>2. Already approved?</h3><p class="hint" style="margin-top:6px">Enter your Gmail to open the site.</p></div>
-          <label class="fl" for="chk-email">Gmail address<input type="text" id="chk-email" maxlength="120" inputmode="email" autocomplete="email" placeholder="you@gmail.com"></label>
-          <div class="err" id="e-chk"></div>
-          <button class="btn primary" type="submit" id="chk-go">Enter</button>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
 
-<div id="about">
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div class="kicker">About</div><h2>What is Cliproids?</h2>
-        <p class="lead">Cliproids is an <a class="lk" href="/automate-youtube-shorts/">AI YouTube Shorts automation tool</a>. Give it a topic and it writes the script with Gemini, makes the video with JSON2Video, saves a copy to your Google Drive and uploads it to your YouTube channel. You choose when each video goes live: right now, at a set time, or every day.</p>
-      </div>
-      <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))" aria-label="What you can do with Cliproids">
-        <div class="card step"><h3>Make a Short from a topic</h3><p>Type a topic and click. About 8 minutes later you have a <a class="lk" href="/automatic-youtube-shorts-maker/">finished vertical video</a>, with the script, voice and subtitles done for you.</p></div>
-        <div class="card step"><h3>Post every day on autopilot</h3><p><a class="lk" href="/schedule-youtube-shorts-automatically/">Schedule daily, weekday or weekly uploads</a>. Use your own list of topics or let AI pick topics for your niche.</p></div>
-        <div class="card step"><h3>Upload videos you already have</h3><p>Choose one or many video files, let AI write the titles and descriptions or write your own, then upload now or schedule them with a gap between each.</p></div>
-        <div class="card step"><h3>Run more than one channel</h3><p>Connect several YouTube accounts and pick which channel each video goes to.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><div class="kicker">How it works</div><h2>From idea to YouTube upload in three steps</h2></div>
-      <div class="steps">
-        <div class="card step"><div class="n">1</div><h3>Connect once</h3><p>Add your JSON2Video and Gemini keys and sign in with Google one time. They are saved in your own browser, so every video after that needs only a topic.</p></div>
-        <div class="card step"><div class="n">2</div><h3>Give a topic</h3><p>Gemini writes a six-scene script and JSON2Video turns it into a video with images, voice-over and subtitles.</p></div>
-        <div class="card step"><div class="n">3</div><h3>It goes live</h3><p>A copy is saved to Google Drive, then the video is uploaded to YouTube, and you stay in control of when it is published.</p></div>
-      </div>
-      <p class="safe">Built on <a class="lk" href="/make-json2video-youtube-upload/">Make, Gemini, JSON2Video</a>, Google Drive and YouTube. Your keys stay in your own browser and are sent only with your own requests. Wondering about cost? See <a class="lk" href="/free-ai-shorts-generator/">what is really free in an AI Shorts generator</a>.</p>
-    </div>
-  </section>
-
-  <section style="padding-bottom:clamp(40px,6vw,72px)">
-    <div class="wrap">
-      <div class="head"><div class="kicker">FAQ</div><h2>Questions about Cliproids</h2></div>
-      <div class="faq">
-        <details open><summary>What does Cliproids do?</summary><p>Cliproids automates YouTube Shorts. It writes the script, makes the video, keeps a copy in your Google Drive and uploads it to your channel, so you only choose the topic and the time.</p></details>
-        <details><summary>How long does one video take?</summary><p><a class="lk" href="/automatic-youtube-shorts-maker/">About 8 minutes from topic to saved file</a> in the latest run. Longer videos take longer to render.</p></details>
-        <details><summary>Can it make and upload a video every day?</summary><p>Yes. Choose Every day, set a time, and either list your topics or let AI pick topics for your niche. You can also <a class="lk" href="/schedule-youtube-shorts-automatically/">post on weekdays only or once a week</a>, and set a stop date.</p></details>
-        <details><summary>Can I connect more than one YouTube channel?</summary><p>Yes. Add another Google account and pick which channel each video goes to.</p></details>
-        <details><summary>Why are my uploads private?</summary><p>YouTube may keep <a class="lk" href="/schedule-youtube-shorts-automatically/">uploads from unaudited API projects private</a>. Check them in YouTube Studio, and change visibility there once your project is approved.</p></details>
-        <details><summary>How do I get access?</summary><p>Cliproids is in private beta. Request access with your Gmail in the form above and you will be added, usually within a day. Then enter the same Gmail to open the full site.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0;padding-bottom:clamp(40px,6vw,72px)">
-    <div class="wrap">
-      <div class="head"><div class="kicker">Guides</div><h2>Learn how Shorts automation works</h2></div>
-      <div class="steps">
-        <div class="card step"><h3><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a></h3><p>The five steps from a topic to a live upload, explained simply.</p></div>
-        <div class="card step"><h3><a href="/make-json2video-youtube-upload/">Auto upload YouTube Shorts with Make and JSON2Video</a></h3><p>How Make, Gemini and JSON2Video fit together, and where people get stuck.</p></div>
-        <div class="card step"><h3><a href="/free-ai-shorts-generator/">Free AI Shorts generator: what is really free?</a></h3><p>Where the cost of an AI Short comes from, and how to keep it low.</p></div>
-        <div class="card step"><h3><a href="/schedule-youtube-shorts-automatically/">Schedule and auto post YouTube Shorts every day</a></h3><p>Post right now, at a set time, every day, on weekdays or weekly.</p></div>
-        <div class="card step"><h3><a href="/automatic-youtube-shorts-maker/">Automatic YouTube Shorts maker: from topic to finished video</a></h3><p>What you give it, what you get back, and what it will not do for you.</p></div>
-      </div>
-    </div>
-  </section>
-</div>
 
 <main id="landing">
   <section class="hero" id="top">
@@ -378,6 +298,20 @@ body.locked nav.main,body.locked .burger{display:none}
         <div class="it done"><span class="d">✓</span><div><b>Video created</b><span class="s">JSON2Video · 9:16</span></div><span class="t">7:10</span></div>
         <div class="it done"><span class="d">✓</span><div><b>Saved to Google Drive</b><span class="s">Cliproids Videos</span></div><span class="t">7:40</span></div>
         <div class="it now"><span class="d">4</span><div><b>Uploading to YouTube</b><span class="s">Scheduled for 6:00 PM</span></div><span class="t">now</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div class="kicker">About</div><h2>What is Cliproids?</h2>
+        <p class="lead">Cliproids is an <a class="lk" href="/automate-youtube-shorts/">AI YouTube Shorts automation tool</a>. Give it a topic and it writes the script with Gemini, makes the video with JSON2Video, saves a copy to your Google Drive and uploads it to your YouTube channel. You choose when each video goes live: right now, at a set time, or every day.</p>
+      </div>
+      <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))" aria-label="What you can do with Cliproids">
+        <div class="card step"><h3>Make a Short from a topic</h3><p>Type a topic and click. About 8 minutes later you have a <a class="lk" href="/automatic-youtube-shorts-maker/">finished vertical video</a>, with the script, voice and subtitles done for you.</p></div>
+        <div class="card step"><h3>Post every day on autopilot</h3><p><a class="lk" href="/schedule-youtube-shorts-automatically/">Schedule daily, weekday or weekly uploads</a>. Use your own list of topics or let AI pick topics for your niche.</p></div>
+        <div class="card step"><h3>Upload videos you already have</h3><p>Choose one or many video files, let AI write the titles and descriptions or write your own, then upload now or schedule them with a gap between each.</p></div>
+        <div class="card step"><h3>Run more than one channel</h3><p>Connect several YouTube accounts and pick which channel each video goes to.</p></div>
       </div>
     </div>
   </section>
@@ -432,6 +366,7 @@ body.locked nav.main,body.locked .burger{display:none}
         <details><summary>How many videos can I upload each day?</summary><p>That depends on <a class="lk" href="/make-json2video-youtube-upload/">your YouTube API quota</a>. New Google Cloud projects usually allow only a few uploads a day, and you can request more in Google Cloud Console.</p></details>
         <details><summary>Why are my uploads private?</summary><p>YouTube may keep <a class="lk" href="/schedule-youtube-shorts-automatically/">uploads from unaudited API projects private</a>. Check them in YouTube Studio, and change visibility there once your project is approved.</p></details>
         <details><summary>What if a video fails to render?</summary><p>The run stops and logs the error. Other scheduled topics are not affected, and you can run the topic again from <a class="lk" href="/make-json2video-youtube-upload/">Make</a>.</p></details>
+        <details class="pub"><summary>How do I get access?</summary><p>Cliproids is in private beta. Request access with your Gmail using the form at the bottom of this page and you will be added, usually within a day. Then enter the same Gmail to open the full site.</p></details>
       </div>
     </div>
   </section>
@@ -457,6 +392,33 @@ body.locked nav.main,body.locked .burger{display:none}
       </div>
     </div>
   </section>
+
+<div id="gate" hidden>
+  <section class="desk">
+    <div class="wrap">
+      <div class="kicker" style="margin-bottom:12px">Private beta</div>
+      <h2 style="font-size:clamp(2.1rem,4.6vw,3.2rem)">Get access to Cliproids</h2>
+      <p class="lead" style="margin-top:12px">Cliproids is invite-only for now. Request access with your Gmail. When you are approved, enter the same Gmail here and the full site opens.</p>
+      <div class="gate-grid" style="margin-top:32px">
+        <form class="card acc" id="accform" novalidate>
+          <div><h3>1. Request access</h3><p class="hint" style="margin-top:6px">Tell us who you are. We add you, usually within a day.</p></div>
+          <label class="fl" for="acc-name">Your name<input type="text" id="acc-name" maxlength="60" autocomplete="name" placeholder="Your name"></label>
+          <label class="fl" for="acc-email">Gmail address<input type="text" id="acc-email" maxlength="120" inputmode="email" autocomplete="email" placeholder="you@gmail.com"></label>
+          <div class="err" id="e-acc"></div>
+          <div class="ok" id="ok-acc" hidden>Thanks. Your request is in. When you are approved, we will email that Gmail with a link to the site. Then enter the same Gmail on the right to get in.</div>
+          <button class="btn primary" type="submit" id="acc-go">Request access</button>
+          <p class="hint" style="margin:0">Use the Gmail you will connect later. Google shows an "unverified app" notice during the beta. Click Advanced, then Continue.</p>
+        </form>
+        <form class="card acc" id="chkform" novalidate>
+          <div><h3>2. Already approved?</h3><p class="hint" style="margin-top:6px">Enter your Gmail to open the site.</p></div>
+          <label class="fl" for="chk-email">Gmail address<input type="text" id="chk-email" maxlength="120" inputmode="email" autocomplete="email" placeholder="you@gmail.com"></label>
+          <div class="err" id="e-chk"></div>
+          <button class="btn primary" type="submit" id="chk-go">Enter</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
 <main id="app" hidden>
@@ -603,11 +565,11 @@ body.locked nav.main,body.locked .burger{display:none}
   function route(){
     var h=location.hash.slice(1),isApp=h==='automation';
     document.body.classList.toggle('locked',!approved);
-    gate.hidden=approved;$('about').hidden=approved;$('signout').hidden=!approved;
-    landing.hidden=!approved||isApp;app.hidden=!approved||!isApp;
-    if(!approved){window.scrollTo(0,0);return}
-    if(isApp)window.scrollTo(0,0);
-    else if(h&&h!=='top'){var el=$(h);if(el)requestAnimationFrame(function(){el.scrollIntoView()})}
+    document.body.classList.toggle('approved',approved);
+    gate.hidden=approved;$('signout').hidden=!approved;
+    landing.hidden=approved&&isApp;app.hidden=!approved||!isApp;
+    if(approved&&isApp){window.scrollTo(0,0);return}
+    if(h&&h!=='top'){var el=$(isApp?'gate':h);if(el)requestAnimationFrame(function(){el.scrollIntoView()})}
     else window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route);
