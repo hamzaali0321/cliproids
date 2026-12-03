@@ -71,6 +71,8 @@ nav.main{display:flex;align-items:center;gap:4px}
 nav.main a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted);padding:.5rem .85rem;border-radius:8px}
 nav.main a:hover{color:var(--fg)}
 nav.main a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:8px}
+nav.main a.auth{border:1px solid var(--line);color:var(--fg);font-weight:600;margin-left:4px}
+nav.main a.auth:hover{border-color:var(--muted)}
 .burger{display:none;background:var(--surface);border:1.5px solid var(--line);color:var(--fg);border-radius:9px;width:42px;height:42px;cursor:pointer;font-size:1.1rem;place-items:center}
 @media(max-width:760px){
   .burger{display:grid}
@@ -78,6 +80,7 @@ nav.main a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;m
   nav.main.open{display:flex}
   nav.main a{padding:.8rem}
   nav.main a.cta{margin:6px 0 0;text-align:center}
+  nav.main a.auth{margin:6px 0 0;text-align:center}
 }
 
 /* hero */
@@ -274,6 +277,7 @@ body.approved .pub{display:none}
       <a href="#faq">FAQ</a>
       <a href="#guides">Guides</a>
       <a class="cta" href="#automation">Automation</a>
+      <a class="auth" href="#automation" id="authbtn">Sign in</a>
     </nav>
   </div>
 </header>
@@ -569,7 +573,7 @@ body.approved .pub{display:none}
     var h=location.hash.slice(1),isApp=h==='automation';
     document.body.classList.toggle('locked',!approved);
     document.body.classList.toggle('approved',approved);
-    gate.hidden=approved;$('signout').hidden=!approved;
+    gate.hidden=approved;$('signout').hidden=!approved;$('authbtn').textContent=approved?'Sign out':'Sign in';
     landing.hidden=approved&&isApp;app.hidden=!approved||!isApp;
     if(approved&&isApp){window.scrollTo(0,0);return}
     if(h&&h!=='top'){var el=$(isApp?'gate':h);if(el)requestAnimationFrame(function(){el.scrollIntoView()})}
@@ -973,6 +977,11 @@ body.approved .pub{display:none}
       else if(ok===false)lockSite();
     });
   }
+  $('authbtn').addEventListener('click',function(e){
+    e.preventDefault();$('nav').classList.remove('open');
+    if(approved){lockSite();location.hash='';toast('Signed out');return}
+    location.hash='automation';route();var c=$('chk-email');if(c)setTimeout(function(){try{c.focus({preventScroll:true})}catch(x){}},400);
+  });
   $('signout').addEventListener('click',function(e){e.preventDefault();lockSite();location.hash='';toast('Signed out')});
   $('chkform').addEventListener('submit',function(e){
     e.preventDefault();
