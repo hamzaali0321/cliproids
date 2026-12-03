@@ -9,7 +9,7 @@
 <meta property="og:title" content="Auto Upload YouTube Shorts with Make and JSON2Video | Cliproids"><meta property="og:description" content="How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.">
 <meta property="og:url" content="https://cliproids.vercel.app/make-json2video-youtube-upload/"><meta property="og:image" content="https://cliproids.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Auto Upload YouTube Shorts with Make and JSON2Video | Cliproids"><meta name="twitter:description" content="How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Auto upload YouTube Shorts with Make and JSON2Video", "description": "How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.", "url": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "mainEntityOfPage": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-02", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Auto upload YouTube Shorts with Make and JSON2Video", "item": "https://cliproids.vercel.app/make-json2video-youtube-upload/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Auto upload YouTube Shorts with Make and JSON2Video", "description": "How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.", "url": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "mainEntityOfPage": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-03", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Auto upload YouTube Shorts with Make and JSON2Video", "item": "https://cliproids.vercel.app/make-json2video-youtube-upload/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,7 @@ header nav a{font-weight:600;font-size:.95rem;text-decoration:none;color:var(--m
 .cta{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;margin:2.6em 0;text-align:center}.cta p{margin:.5em 0 1.1em;color:var(--muted)}
 .more{display:grid;gap:8px;margin:1em 0}.more a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600;color:var(--fg)}
 footer{border-top:1px solid var(--line);margin:56px -16px 0;padding:24px 16px;font-size:.9rem;color:var(--muted);text-align:center}footer a{color:var(--muted);margin:0 8px}
+table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft);font-family:var(--display)}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:1.2em 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}.src{font-size:.92rem;color:var(--muted)}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/">Clip<em>roids</em></a><nav><a href="/">Home</a></nav></div></header>
 <main class="wrap">
@@ -46,12 +47,22 @@ footer{border-top:1px solid var(--line);margin:56px -16px 0;padding:24px 16px;fo
 <li><b>Google Drive</b> keeps a copy of every video.</li>
 <li><b>YouTube</b> receives the upload, with a title and a description.</li>
 </ul>
+<h2>A typical scenario, step by step</h2>
+<ol>
+<li><b>Webhook.</b> Receives the topic and any options, such as when to publish.</li>
+<li><b>Gemini.</b> Asked for a script as structured scenes.</li>
+<li><b>HTTP request.</b> Sends the scenes to JSON2Video to start a render. The <a href="/json2video-tutorial-vertical-shorts/">JSON2Video tutorial</a> shows what that request looks like.</li>
+<li><b>Wait and check.</b> A short pause, then a status check, repeated until the render is done or has failed.</li>
+<li><b>Download.</b> Fetches the finished video file.</li>
+<li><b>Google Drive.</b> Uploads a copy.</li>
+<li><b>YouTube.</b> Uploads the video with a title and a description.</li>
+</ol>
 <h2>Things people get stuck on</h2>
 <ul>
 <li><b>Waiting for the render.</b> The video is not ready right away, so the scenario needs a repeat-and-wait loop that checks the render status.</li>
 <li><b>File size.</b> Make has a file size limit that depends on your plan, which matters for long videos. The free plan limit is 5 MB.</li>
 <li><b>Operations.</b> Each module run in Make counts as an operation, and a render loop uses several. Watch your monthly allowance. For the cost side, see <a href="/free-ai-shorts-generator/">what is really free in an AI Shorts generator</a>.</li>
-<li><b>YouTube quota.</b> New Google Cloud projects allow only a few uploads a day, and uploads may stay private until the project is approved.</li>
+<li><b>YouTube limits.</b> Older guides say new projects get only a few uploads a day and that unverified projects are forced private. Google's current documentation says 100 upload calls a day by default, and no forced private mode. <a href="/youtube-api-uploads-private-and-limits/">See what changed</a>.</li>
 </ul>
 <h2>The ready-made way</h2>
 <p>Cliproids is built on exactly this stack: Make, Gemini, JSON2Video, Google Drive and YouTube. Instead of building and maintaining the scenario yourself, you connect your accounts once, <a href="/automatic-youtube-shorts-maker/">type a topic, and it does the rest</a>. You can also <a href="/schedule-youtube-shorts-automatically/">schedule uploads</a> daily, on weekdays or weekly.</p>
@@ -59,7 +70,7 @@ footer{border-top:1px solid var(--line);margin:56px -16px 0;padding:24px 16px;fo
 
 <div class="cta"><h2 style="margin:0">Try Cliproids</h2><p>Topic in, video out. Request access with your Gmail and we will add you.</p><a class="btn" href="/">Request access</a></div>
 <h2>More guides</h2>
-<div class="more"><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a><a href="/free-ai-shorts-generator/">Free AI Shorts generator: what is really free?</a><a href="/schedule-youtube-shorts-automatically/">Schedule and auto post YouTube Shorts every day</a><a href="/automatic-youtube-shorts-maker/">Automatic YouTube Shorts maker: from topic to finished video</a></div>
+<div class="more"><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a><a href="/free-ai-shorts-generator/">Free AI Shorts generator: what is really free?</a><a href="/schedule-youtube-shorts-automatically/">Schedule and auto post YouTube Shorts every day</a><a href="/automatic-youtube-shorts-maker/">Automatic YouTube Shorts maker: from topic to finished video</a><a href="/youtube-shorts-script-generator/">YouTube Shorts script generator: how AI writes a Short</a><a href="/youtube-api-uploads-private-and-limits/">YouTube API uploads private? Limits and what changed in 2026</a><a href="/json2video-tutorial-vertical-shorts/">JSON2Video tutorial: make a vertical Short from JSON</a></div>
 </main>
 <footer><a href="/">Cliproids</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <span>Not affiliated with Google, YouTube, Make or JSON2Video.</span></footer>
 </body></html>

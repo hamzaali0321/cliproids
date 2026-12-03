@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube API Uploads Private? Limits and 2026 Changes | Cliproids</title>
+<meta name="description" content="Why a YouTube API upload can show as private, what Google&#x27;s documentation says about unverified projects and the 100 uploads a day quota, and what to check.">
+<link rel="canonical" href="https://cliproids.vercel.app/youtube-api-uploads-private-and-limits/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Cliproids">
+<meta property="og:title" content="YouTube API Uploads Private? Limits and 2026 Changes | Cliproids"><meta property="og:description" content="Why a YouTube API upload can show as private, what Google&#x27;s documentation says about unverified projects and the 100 uploads a day quota, and what to check.">
+<meta property="og:url" content="https://cliproids.vercel.app/youtube-api-uploads-private-and-limits/"><meta property="og:image" content="https://cliproids.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="YouTube API Uploads Private? Limits and 2026 Changes | Cliproids"><meta name="twitter:description" content="Why a YouTube API upload can show as private, what Google&#x27;s documentation says about unverified projects and the 100 uploads a day quota, and what to check."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "YouTube API uploads private? Limits and what changed in 2026", "description": "Why a video uploaded through the YouTube API can show as private, what Google's documentation says about unverified projects and the 100 uploads a day quota, and what to check.", "url": "https://cliproids.vercel.app/youtube-api-uploads-private-and-limits/", "mainEntityOfPage": "https://cliproids.vercel.app/youtube-api-uploads-private-and-limits/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "YouTube API uploads private? Limits and what changed in 2026", "item": "https://cliproids.vercel.app/youtube-api-uploads-private-and-limits/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F8FA;--surface:#fff;--soft:#EEF1F6;--fg:#0F1524;--muted:#5A6477;--line:#DFE3EC;--accent:#D92B1A;--on:#fff;--display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Instrument Sans','Segoe UI',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0A0E19;--surface:#121829;--soft:#182036;--fg:#EAEEF7;--muted:#9AA5BC;--line:#242D45;--accent:#FF5A47;--on:#15080A;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 var(--body);padding:0 16px}
+a{color:var(--accent)}h1,h2,h3{font-family:var(--display);line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}h2{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;margin-top:2.2em}h3{font-size:1.15rem;margin-top:1.6em}
+.wrap{max-width:760px;margin:0 auto}header{border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px}
+header .in{max-width:1080px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 1.25rem/1 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--fg)}.logo em{font-style:normal;color:var(--accent)}
+header nav a{font-weight:600;font-size:.95rem;text-decoration:none;color:var(--muted)}
+.crumb{font-size:.9rem;color:var(--muted);margin:28px 0 14px}.crumb a{color:var(--muted)}
+.lead{font-size:1.15rem;color:var(--muted);margin:16px 0 0}p{margin:1em 0}ul,ol{padding-left:1.3em}li{margin:.4em 0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:1.4em 0;font-size:.97rem}
+.btn{display:inline-block;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none;padding:.9rem 1.4rem;border-radius:10px}
+.cta{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;margin:2.6em 0;text-align:center}.cta p{margin:.5em 0 1.1em;color:var(--muted)}
+.more{display:grid;gap:8px;margin:1em 0}.more a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600;color:var(--fg)}
+footer{border-top:1px solid var(--line);margin:56px -16px 0;padding:24px 16px;font-size:.9rem;color:var(--muted);text-align:center}footer a{color:var(--muted);margin:0 8px}
+table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft);font-family:var(--display)}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:1.2em 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}.src{font-size:.92rem;color:var(--muted)}
+</style></head><body>
+<header><div class="in"><a class="logo" href="/">Clip<em>roids</em></a><nav><a href="/">Home</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="/">Cliproids</a> / YouTube API uploads private? Limits and what changed in 2026</p>
+<h1>YouTube API uploads private? Limits and what changed in 2026</h1>
+<p class="lead">Many older guides say API uploads stay private and that you get only a few uploads a day. Google's current documentation says otherwise. Here is what it says and what to check.</p>
+
+<div class="note"><b>Last checked:</b> 3 December 2026, against Google's YouTube Data API documentation. Rules change, so confirm on the official pages linked at the end.</div>
+<h2>What older guides say</h2>
+<p>Many guides written before 2026 say two things about uploading to YouTube through the API:</p>
+<ul>
+<li>Videos uploaded from an unverified API project are locked to private until the project passes an audit.</li>
+<li>An upload uses a large share of the daily quota, which works out to only a handful of uploads a day, roughly six.</li>
+</ul>
+<h2>What Google's documentation says now</h2>
+<p>The reference page for the upload method (<code>videos.insert</code>) now says:</p>
+<ul>
+<li>An upload call has a quota cost of 1 unit in the Video Uploads quota bucket, and the quota impact is 100 calls per day.</li>
+<li>"Videos uploaded from unverified API projects are not restricted to private viewing mode."</li>
+<li>"Certain uploads might default to private based on creator account settings."</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Topic</th><th>Older guides</th><th>Google's current documentation</th></tr>
+<tr><td>Uploads per day</td><td>Roughly six, from a shared daily quota</td><td>100 upload calls per day, in their own quota bucket</td></tr>
+<tr><td>Cost of one upload</td><td>A large share of the daily quota</td><td>1 unit in the Video Uploads bucket</td></tr>
+<tr><td>Unverified project</td><td>Videos forced to private</td><td>Not restricted to private viewing mode</td></tr>
+</table></div>
+<h2>Why a video can still show as private</h2>
+<ul>
+<li><b>Your channel's upload defaults.</b> In YouTube Studio open Settings, then Upload defaults, and check Visibility.</li>
+<li><b>The upload request.</b> A tool can set a video to public, unlisted or private. Check the setting in the tool you use.</li>
+<li><b>Account settings.</b> Google says certain uploads can default to private based on the creator account settings.</li>
+<li><b>A scheduled video.</b> A video set to publish later shows as private until its publish time.</li>
+</ul>
+<h2>Upload limits that still apply</h2>
+<ul>
+<li><b>The project limit.</b> 100 upload calls a day by default. Daily quotas reset at midnight Pacific Time.</li>
+<li><b>YouTube's own limit.</b> The API can return an <code>uploadLimitExceeded</code> error, described as "the user has exceeded the number of videos they may upload". This is a limit on the channel, so it can appear even when your project quota is fine.</li>
+<li><b>Needing more.</b> Google describes a quota extension process in its <a href="https://developers.google.com/youtube/data/guides/quota_and_compliance_audits" rel="noopener">quota and compliance audits</a> guide.</li>
+</ul>
+<h2>What to check when an upload fails or looks wrong</h2>
+<ol>
+<li>Read the exact error message. It tells you whether it is a quota error or an upload limit error.</li>
+<li>For <code>uploadLimitExceeded</code>, wait a day and try again.</li>
+<li>For a quota error, check the quotas page for your project in Google Cloud Console.</li>
+<li>If the video uploaded but shows as private, check its visibility and your upload defaults in YouTube Studio.</li>
+</ol>
+<h2>What this means for Cliproids</h2>
+<p>Cliproids uploads to your own channel through your Google sign-in, so the same rules apply to you. If a Short shows as private, check it in YouTube Studio first. The "unverified app" screen you may see when you sign in is a separate thing: it is about the Google sign-in consent screen, not about upload visibility. To plan around limits, read the guide to <a href="/schedule-youtube-shorts-automatically/">scheduling Shorts</a>, or see <a href="/make-json2video-youtube-upload/">how the Make pipeline uploads to YouTube</a>.</p>
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/youtube/v3/docs/videos/insert" rel="noopener">YouTube Data API: Videos: insert</a></li>
+<li><a href="https://developers.google.com/youtube/v3/determine_quota_cost" rel="noopener">YouTube Data API: quota cost</a></li>
+</ul>
+<div class="note"><b>Good to know:</b> Cliproids is in a private beta and is invite-only for now. You connect your own Gemini key and JSON2Video key once, and sign in with Google. Your keys stay in your own browser.</div>
+
+<div class="cta"><h2 style="margin:0">Try Cliproids</h2><p>Topic in, video out. Request access with your Gmail and we will add you.</p><a class="btn" href="/">Request access</a></div>
+<h2>More guides</h2>
+<div class="more"><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a><a href="/make-json2video-youtube-upload/">Auto upload YouTube Shorts with Make and JSON2Video</a><a href="/free-ai-shorts-generator/">Free AI Shorts generator: what is really free?</a><a href="/schedule-youtube-shorts-automatically/">Schedule and auto post YouTube Shorts every day</a><a href="/automatic-youtube-shorts-maker/">Automatic YouTube Shorts maker: from topic to finished video</a><a href="/youtube-shorts-script-generator/">YouTube Shorts script generator: how AI writes a Short</a><a href="/json2video-tutorial-vertical-shorts/">JSON2Video tutorial: make a vertical Short from JSON</a></div>
+</main>
+<footer><a href="/">Cliproids</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <span>Not affiliated with Google, YouTube, Make or JSON2Video.</span></footer>
+</body></html>
