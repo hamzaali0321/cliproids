@@ -9,7 +9,7 @@
 <meta property="og:title" content="Auto Upload YouTube Shorts with Make and JSON2Video | Cliproids"><meta property="og:description" content="How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.">
 <meta property="og:url" content="https://cliproids.vercel.app/make-json2video-youtube-upload/"><meta property="og:image" content="https://cliproids.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Auto Upload YouTube Shorts with Make and JSON2Video | Cliproids"><meta name="twitter:description" content="How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Auto upload YouTube Shorts with Make and JSON2Video", "description": "How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.", "url": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "mainEntityOfPage": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-03", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Auto upload YouTube Shorts with Make and JSON2Video", "item": "https://cliproids.vercel.app/make-json2video-youtube-upload/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Auto upload YouTube Shorts with Make and JSON2Video", "description": "How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.", "url": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "mainEntityOfPage": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-08", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Auto upload YouTube Shorts with Make and JSON2Video", "item": "https://cliproids.vercel.app/make-json2video-youtube-upload/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +47,14 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 <li><b>Google Drive</b> keeps a copy of every video.</li>
 <li><b>YouTube</b> receives the upload, with a title and a description.</li>
 </ul>
+<h2>What you need before you start</h2>
+<ul>
+<li><b>A Make account.</b> The free plan is enough to build and test, but watch its limits (see below).</li>
+<li><b>A Gemini API key.</b> You can create one in Google AI Studio.</li>
+<li><b>A JSON2Video API key.</b> It goes in an <code>x-api-key</code> header on every request. See the <a href="/json2video-tutorial-vertical-shorts/">JSON2Video tutorial</a> for the request itself.</li>
+<li><b>A Google account</b> for Drive and for the YouTube channel you upload to. Connecting them in Make means approving access on a Google consent screen.</li>
+<li><b>A test topic.</b> Start with one short, simple topic so a failed run is cheap to repeat.</li>
+</ul>
 <h2>A typical scenario, step by step</h2>
 <ol>
 <li><b>Webhook.</b> Receives the topic and any options, such as when to publish.</li>
@@ -57,6 +65,29 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 <li><b>Google Drive.</b> Uploads a copy.</li>
 <li><b>YouTube.</b> Uploads the video with a title and a description.</li>
 </ol>
+<h2>What gets passed between the steps</h2>
+<p>Each step hands data to the next, so it helps to know the shape. These examples are simplified and only illustrate the idea.</p>
+<p><b>1. What the webhook receives:</b></p>
+<pre>{
+  "topic": "5 habits of productive developers",
+  "publish": "now"
+}</pre>
+<p><b>2. What you ask Gemini to return.</b> Tell it to answer with JSON only, so the next step can read it without cleaning up text:</p>
+<pre>{
+  "title": "5 habits of productive developers",
+  "scenes": [
+    { "text": "Habit one: plan tomorrow tonight.", "image": "a desk with a notebook and a laptop" },
+    { "text": "Habit two: ...", "image": "..." }
+  ]
+}</pre>
+<p><b>3. What the render step sends on.</b> The scenes become the scene list in the JSON2Video request, in a vertical size such as 1080 by 1920. The response gives you a project id, which you use to check progress.</p>
+<h2>How to handle the render wait</h2>
+<p>JSON2Video does not return the finished file straight away. A render moves through the states queued, running, then done or error. In Make you have two options:</p>
+<ul>
+<li><b>Poll.</b> Pause for a fixed time, such as 30 seconds, then ask for the status. Repeat until it says done. Set a maximum number of tries, so a stuck job cannot loop forever.</li>
+<li><b>Use a webhook.</b> JSON2Video can call a web address of yours when the render finishes, so Make does not need to keep asking. This uses fewer operations, but it needs a second scenario to receive the call.</li>
+</ul>
+<p>Always add a path for the error state. Without one, a failed render looks like a scenario that simply stopped, and you only find out when no video appears.</p>
 <h2>Things people get stuck on</h2>
 <ul>
 <li><b>Waiting for the render.</b> The video is not ready right away, so the scenario needs a repeat-and-wait loop that checks the render status.</li>
@@ -64,6 +95,26 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 <li><b>Operations.</b> Each module run in Make counts as an operation, and a render loop uses several. Watch your monthly allowance. For the cost side, see <a href="/free-ai-shorts-generator/">what is really free in an AI Shorts generator</a>.</li>
 <li><b>YouTube limits.</b> Older guides say new projects get only a few uploads a day and that unverified projects are forced private. Google's current documentation says 100 upload calls a day by default, and no forced private mode. <a href="/youtube-api-uploads-private-and-limits/">See what changed</a>.</li>
 </ul>
+<h2>Quick fixes for common failures</h2>
+<div class="tw"><table>
+<tr><th>What you see</th><th>Likely cause</th><th>What to try</th></tr>
+<tr><td>The video step fails straight away</td><td>A wrong API key, or the scene data is not in the shape JSON2Video expects</td><td>Check the <code>x-api-key</code> header, then send the same data by hand and read the error message</td></tr>
+<tr><td>The scenario never gets past the check loop</td><td>The render ended in an error, or the loop has no limit</td><td>Add a maximum number of tries and a branch for the error state</td></tr>
+<tr><td>Gemini returns text, not data the next step can read</td><td>The prompt did not insist on JSON only</td><td>Ask for JSON only and check it before it goes on</td></tr>
+<tr><td>The download or Drive step fails on a long video</td><td>The file is larger than your Make plan allows</td><td>Check your plan's file size limit, and make shorter videos while testing</td></tr>
+<tr><td>The YouTube step is refused</td><td>A daily upload limit, or the account is not connected correctly</td><td>Read <a href="/youtube-api-uploads-private-and-limits/">what changed in the YouTube API</a> and reconnect the account</td></tr>
+<tr><td>The video looks wide, not vertical</td><td>The size was not set to a portrait size</td><td>Set a custom resolution with the width smaller than the height, such as 1080 by 1920</td></tr>
+</table></div>
+<h2>Build it yourself or use a ready-made tool?</h2>
+<div class="tw"><table>
+<tr><th></th><th>Build it in Make</th><th>Use Cliproids</th></tr>
+<tr><td>Setup time</td><td>Several hours to a few days, with testing</td><td>Connect your accounts once</td></tr>
+<tr><td>Control</td><td>Full. You can change any step</td><td>The steps are fixed, but you choose topics and schedule</td></tr>
+<tr><td>Upkeep</td><td>You fix it when an app or limit changes</td><td>Handled in the tool</td></tr>
+<tr><td>Cost</td><td>Make plan, plus Gemini, JSON2Video and your time</td><td>Your own Gemini and JSON2Video keys, see <a href="/free-ai-shorts-generator/">what is really free</a></td></tr>
+<tr><td>Best for</td><td>People who enjoy building automations</td><td>People who want Shorts, not a project</td></tr>
+</table></div>
+<p>Neither is better in every case. If you want to learn how automation works, build it once. If you only want the videos, the ready-made way saves the most time.</p>
 <h2>The ready-made way</h2>
 <p>Cliproids is built on exactly this stack: Make, Gemini, JSON2Video, Google Drive and YouTube. Instead of building and maintaining the scenario yourself, you connect your accounts once, <a href="/automatic-youtube-shorts-maker/">type a topic, and it does the rest</a>. You can also <a href="/schedule-youtube-shorts-automatically/">schedule uploads</a> daily, on weekdays or weekly.</p>
 <div class="note"><b>Good to know:</b> Cliproids is in a private beta and is invite-only for now. Your own Gemini and JSON2Video keys are used, and they stay in your browser.</div>
