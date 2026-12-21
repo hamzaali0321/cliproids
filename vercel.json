@@ -25,5 +25,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/automatic-youtube-shorts-maker",
+      "destination": "/automate-youtube-shorts/",
+      "permanent": true
+    },
+    {
+      "source": "/automatic-youtube-shorts-maker/",
+      "destination": "/automate-youtube-shorts/",
+      "permanent": true
+    }
   ]
 }
