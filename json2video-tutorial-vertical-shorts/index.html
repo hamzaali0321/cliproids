@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JSON2Video Tutorial: Make a Vertical Short | Cliproids</title>
-<meta name="description" content="JSON2Video tutorial: make a vertical 9:16 YouTube Short from JSON. Get an API key, send the request, check the render status and download the video.">
+<meta name="description" content="JSON2Video tutorial for vertical Shorts: get an API key, send the request, check the render status and download your 9:16 video. Follow the steps.">
 <link rel="canonical" href="https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Cliproids">
-<meta property="og:title" content="JSON2Video Tutorial: Make a Vertical Short | Cliproids"><meta property="og:description" content="JSON2Video tutorial: make a vertical 9:16 YouTube Short from JSON. Get an API key, send the request, check the render status and download the video.">
+<meta property="og:title" content="JSON2Video Tutorial: Make a Vertical Short | Cliproids"><meta property="og:description" content="JSON2Video tutorial for vertical Shorts: get an API key, send the request, check the render status and download your 9:16 video. Follow the steps.">
 <meta property="og:url" content="https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/"><meta property="og:image" content="https://cliproids.vercel.app/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="JSON2Video Tutorial: Make a Vertical Short | Cliproids"><meta name="twitter:description" content="JSON2Video tutorial: make a vertical 9:16 YouTube Short from JSON. Get an API key, send the request, check the render status and download the video."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "JSON2Video tutorial: make a vertical Short from JSON", "description": "A step by step JSON2Video tutorial: describe a vertical 9:16 video in JSON, send the request, check the render status and download the finished Short.", "url": "https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/", "mainEntityOfPage": "https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "JSON2Video tutorial: make a vertical Short from JSON", "item": "https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/"}]}]}</script>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="JSON2Video Tutorial: Make a Vertical Short | Cliproids"><meta name="twitter:description" content="JSON2Video tutorial for vertical Shorts: get an API key, send the request, check the render status and download your 9:16 video. Follow the steps."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "JSON2Video tutorial: make a vertical Short from JSON", "description": "A step by step JSON2Video tutorial: describe a vertical 9:16 video in JSON, send the request, check the render status and download the finished Short.", "url": "https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/", "mainEntityOfPage": "https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-03", "dateModified": "2026-12-19", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "JSON2Video tutorial: make a vertical Short from JSON", "item": "https://cliproids.vercel.app/json2video-tutorial-vertical-shorts/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,7 @@ h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}h2{font-size:clamp(1.4rem,3vw,
 header .in{max-width:1080px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
 .logo{font:800 1.25rem/1 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--fg)}.logo em{font-style:normal;color:var(--accent)}
 header nav a{font-weight:600;font-size:.95rem;text-decoration:none;color:var(--muted)}header nav a+a{margin-left:20px}
+.byline{font-size:.9rem;color:var(--muted);margin:6px 0 0}.byline a{color:var(--muted)}
 .crumb{font-size:.9rem;color:var(--muted);margin:28px 0 14px}.crumb a{color:var(--muted)}
 .lead{font-size:1.15rem;color:var(--muted);margin:16px 0 0}p{margin:1em 0}ul,ol{padding-left:1.3em}li{margin:.4em 0}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:1.4em 0;font-size:.97rem}
@@ -35,7 +36,8 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 <main class="wrap">
 <p class="crumb"><a href="/">Cliproids</a> / JSON2Video tutorial: make a vertical Short from JSON</p>
 <h1>JSON2Video tutorial: make a vertical Short from JSON</h1>
-<p class="lead">JSON2Video turns a JSON description into a finished video. Here is how to make a vertical Short with it, from the JSON to the status check.</p>
+<p class="byline">By <a href="/about/">Cliproids</a> · Published <time datetime="2026-12-03">3 December 2026</time> · Updated <time datetime="2026-12-19">19 December 2026</time></p>
+<p class="lead">This JSON2Video tutorial for vertical Shorts shows how a JSON description becomes a finished 9:16 video, from the request to the status check.</p>
 
 <div class="note"><b>Last checked:</b> 3 December 2026, against JSON2Video's documentation. This is a simplified example. It does not show every option, and it is not the exact request Cliproids sends.</div>
 <h2>What JSON2Video does</h2>
@@ -101,5 +103,5 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 <h2>Keep reading</h2>
 <div class="more"><a href="/make-json2video-youtube-upload/">Send the JSON from a Make scenario</a><a href="/youtube-shorts-script-generator/">Where the script for the JSON comes from</a><a href="/automatic-youtube-shorts-maker/">What the finished vertical Short looks like</a><a href="/guides/">Browse all Shorts automation guides</a></div>
 </main>
-<footer><a href="/">Cliproids</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <span>Not affiliated with Google, YouTube, Make or JSON2Video.</span></footer>
+<footer><a href="/">Cliproids</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <span>Not affiliated with Google, YouTube, Make or JSON2Video.</span></footer>
 </body></html>

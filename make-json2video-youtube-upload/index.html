@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Upload YouTube Shorts: Make + JSON2Video | Cliproids</title>
-<meta name="description" content="Auto upload YouTube Shorts with Make.com: how Gemini and JSON2Video fit together to make a Short and post it to YouTube, plus a ready-made option.">
+<title>Make.com YouTube Shorts Automation: JSON2Video | Cliproids</title>
+<meta name="description" content="Make.com YouTube Shorts automation explained: how Gemini, JSON2Video and Make post a Short to YouTube, plus a ready-made option. See how it connects.">
 <link rel="canonical" href="https://cliproids.vercel.app/make-json2video-youtube-upload/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Cliproids">
-<meta property="og:title" content="Auto Upload YouTube Shorts: Make + JSON2Video | Cliproids"><meta property="og:description" content="Auto upload YouTube Shorts with Make.com: how Gemini and JSON2Video fit together to make a Short and post it to YouTube, plus a ready-made option.">
+<meta property="og:title" content="Make.com YouTube Shorts Automation: JSON2Video | Cliproids"><meta property="og:description" content="Make.com YouTube Shorts automation explained: how Gemini, JSON2Video and Make post a Short to YouTube, plus a ready-made option. See how it connects.">
 <meta property="og:url" content="https://cliproids.vercel.app/make-json2video-youtube-upload/"><meta property="og:image" content="https://cliproids.vercel.app/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Auto Upload YouTube Shorts: Make + JSON2Video | Cliproids"><meta name="twitter:description" content="Auto upload YouTube Shorts with Make.com: how Gemini and JSON2Video fit together to make a Short and post it to YouTube, plus a ready-made option."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Auto upload YouTube Shorts with Make and JSON2Video", "description": "How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.", "url": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "mainEntityOfPage": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-08", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Auto upload YouTube Shorts with Make and JSON2Video", "item": "https://cliproids.vercel.app/make-json2video-youtube-upload/"}]}]}</script>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Make.com YouTube Shorts Automation: JSON2Video | Cliproids"><meta name="twitter:description" content="Make.com YouTube Shorts automation explained: how Gemini, JSON2Video and Make post a Short to YouTube, plus a ready-made option. See how it connects."><meta name="twitter:image" content="https://cliproids.vercel.app/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Make.com YouTube Shorts automation with JSON2Video", "description": "How Make.com, Gemini and JSON2Video work together to create a Short and upload it to YouTube automatically, and a ready-made way to do it with Cliproids.", "url": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "mainEntityOfPage": "https://cliproids.vercel.app/make-json2video-youtube-upload/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Cliproids"}, "publisher": {"@type": "Organization", "name": "Cliproids", "url": "https://cliproids.vercel.app/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-19", "image": "https://cliproids.vercel.app/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cliproids", "item": "https://cliproids.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Make.com YouTube Shorts automation with JSON2Video", "item": "https://cliproids.vercel.app/make-json2video-youtube-upload/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,7 @@ h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}h2{font-size:clamp(1.4rem,3vw,
 header .in{max-width:1080px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
 .logo{font:800 1.25rem/1 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--fg)}.logo em{font-style:normal;color:var(--accent)}
 header nav a{font-weight:600;font-size:.95rem;text-decoration:none;color:var(--muted)}header nav a+a{margin-left:20px}
+.byline{font-size:.9rem;color:var(--muted);margin:6px 0 0}.byline a{color:var(--muted)}
 .crumb{font-size:.9rem;color:var(--muted);margin:28px 0 14px}.crumb a{color:var(--muted)}
 .lead{font-size:1.15rem;color:var(--muted);margin:16px 0 0}p{margin:1em 0}ul,ol{padding-left:1.3em}li{margin:.4em 0}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:1.4em 0;font-size:.97rem}
@@ -33,9 +34,10 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 </style></head><body>
 <header><div class="in"><a class="logo" href="/">Clip<em>roids</em></a><nav><a href="/">Home</a><a href="/guides/">Guides</a></nav></div></header>
 <main class="wrap">
-<p class="crumb"><a href="/">Cliproids</a> / Auto upload YouTube Shorts with Make and JSON2Video</p>
-<h1>Auto upload YouTube Shorts with Make and JSON2Video</h1>
-<p class="lead">Make, Gemini and JSON2Video can run a full Shorts pipeline with no manual editing. Here is how the pieces connect.</p>
+<p class="crumb"><a href="/">Cliproids</a> / Make.com YouTube Shorts automation with JSON2Video</p>
+<h1>Make.com YouTube Shorts automation with JSON2Video</h1>
+<p class="byline">By <a href="/about/">Cliproids</a> · Published <time datetime="2026-12-01">1 December 2026</time> · Updated <time datetime="2026-12-19">19 December 2026</time></p>
+<p class="lead">Make.com YouTube Shorts automation can run a full pipeline with no manual editing: Gemini writes the script, JSON2Video renders the video and Make uploads it. Here is how the pieces connect.</p>
 
 <h2>The idea in one line</h2>
 <p>A request starts a Make scenario. Gemini writes the script, JSON2Video renders the video, and Make saves the file to Google Drive and uploads it to YouTube. New to the idea? Start with <a href="/automate-youtube-shorts/">how to automate YouTube Shorts with AI</a>.</p>
@@ -123,5 +125,5 @@ table{border-collapse:collapse;width:100%;min-width:520px;margin:1.2em 0;font-si
 <h2>Keep reading</h2>
 <div class="more"><a href="/json2video-tutorial-vertical-shorts/">Build the vertical video request in JSON2Video</a><a href="/youtube-api-uploads-private-and-limits/">Why YouTube API uploads can show as private</a><a href="/schedule-youtube-shorts-automatically/">Post the finished Short on a daily schedule</a><a href="/guides/">Browse all Shorts automation guides</a></div>
 </main>
-<footer><a href="/">Cliproids</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <span>Not affiliated with Google, YouTube, Make or JSON2Video.</span></footer>
+<footer><a href="/">Cliproids</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <span>Not affiliated with Google, YouTube, Make or JSON2Video.</span></footer>
 </body></html>
