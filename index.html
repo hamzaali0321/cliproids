@@ -2,7 +2,7 @@
 <title>AI YouTube Shorts Automation &amp; Auto Uploader | Cliproids</title>
 <meta name="description" content="AI YouTube Shorts automation tool: give Cliproids a topic and it writes the script, renders the video and auto uploads it. No subscription. Request access.">
 <link rel="canonical" href="https://cliproids.vercel.app/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FF5A47">
 <meta property="og:type" content="website">
@@ -64,8 +64,7 @@ section{padding-block:clamp(56px,8vw,96px)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.25rem/1 var(--display);letter-spacing:-.03em}
-.logo .mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
-.logo .mark svg{width:15px;height:15px;fill:currentColor}
+.logo .mark{width:36px;height:36px;display:block}
 .logo em{font-style:normal;color:var(--accent)}
 nav.main{display:flex;align-items:center;gap:4px}
 nav.main a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted);padding:.5rem .85rem;border-radius:8px}
@@ -269,7 +268,7 @@ body.approved .pub{display:none}
 
 <header class="top">
   <div class="in wrap">
-    <a class="logo" href="#top" aria-label="Cliproids home"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 5.7A8 8 0 1 0 17.5 18.3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 8.2 17 12l-7 3.8z" fill="currentColor"/></svg></span>Clip<em>roids</em></a>
+    <a class="logo" href="#top" aria-label="Cliproids home"><img class="mark" src="/logo.webp" width="36" height="36" alt="Cliproids logo">Clip<em>roids</em></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="main" id="nav">
       <a href="#how">How it works</a>
@@ -546,7 +545,7 @@ body.approved .pub{display:none}
   <div class="wrap">
     <div class="fr">
       <div>
-        <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Clip<em>roids</em></a>
+        <a class="logo" href="#top"><img class="mark" src="/logo.webp" width="36" height="36" alt="Cliproids logo">Clip<em>roids</em></a>
         <p>Topic in, video out. Automated from script to upload.</p>
       </div>
       <ul><li><a href="#how">How it works</a></li><li><a href="#connect">Setup</a></li><li><a href="#faq">FAQ</a></li><li><a href="#automation">Automation</a></li><li><a href="#" id="signout" hidden>Sign out</a></li><li><a href="/guides/">All guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/automate-youtube-shorts/">How to automate YouTube Shorts with AI</a></li><li><a href="/make-json2video-youtube-upload/">Make.com YouTube Shorts automation with JSON2Video</a></li><li><a href="/free-ai-shorts-generator/">AI YouTube Shorts generator cost: what is really free?</a></li><li><a href="/schedule-youtube-shorts-automatically/">Schedule YouTube Shorts automatically every day</a></li><li><a href="/youtube-shorts-script-generator/">How to write a YouTube Shorts script with AI</a></li><li><a href="/youtube-api-uploads-private-and-limits/">YouTube API uploads private? Limits and what changed in 2026</a></li><li><a href="/json2video-tutorial-vertical-shorts/">JSON2Video tutorial: make a vertical Short from JSON</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li></ul>
